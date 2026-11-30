@@ -138,6 +138,8 @@ const config = {
     // ORCiD Auth URI, which contains the ORCiD Client ID.
     // Note: You can get the ORCiD Client ID value from: https://orcid.org/developer-tools
     AUTH_URI: makeOrcidAuthUri(makeLocalUri('/oauth'), import.meta.env.VITE_ORCID_CLIENT_ID),
+    // Secret used to verify oauthLogin requests. This value could be any string, but it should be a long, random string that is difficult to guess. It should be kept secret and not shared with anyone.
+    SECRET: import.meta.env.VITE_ORCID_SECRET,
   },
   AI_SUMMARY: {
     IS_ENABLED: makeBoolean(import.meta.env.VITE_AI_SUMMARY_ENABLED),

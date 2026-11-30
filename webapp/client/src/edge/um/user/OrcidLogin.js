@@ -19,7 +19,7 @@ const OrcidLogin = (props) => {
 
   useEffect(() => {
     if (user.isAuthenticated) {
-      console.log(localStorage.loginFrom)
+      //console.log(localStorage.loginFrom)
       if (localStorage.loginFrom) {
         navigate(localStorage.loginFrom)
         // Remove from local storage
@@ -28,7 +28,15 @@ const OrcidLogin = (props) => {
         navigate('/home')
       }
     }
-  }, [user])
+  }, [navigate, user])
+
+  // Handle errors from the OAuth login process
+  useEffect(() => {
+    if (errors.oauthLogin) {
+      navigate('/login')
+      alert(errors.oauthLogin)
+    }
+  }, [errors.oauthLogin, dispatch, navigate])
 
   const getORCID = () => {
     const url = config.ORCID.AUTH_URI
@@ -45,6 +53,7 @@ const OrcidLogin = (props) => {
       lastName: data.family_name,
       email: data.sub + '@orcid.org',
       oauth: 'orcid',
+      oauthSecret: config.ORCID.SECRET,
     }
 
     //clean up error messages

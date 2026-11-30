@@ -46,6 +46,13 @@ const userSchema = new mongoose.Schema(
       description: 'Third-Party Authentication (orcid, google, facebook ...)',
       trim: true,
     },
+    oauthSecret: {
+      type: String,
+      required: false,
+      description:
+        'Needed for Third-Party Authentication (orcid, google, facebook ...)',
+      trim: true,
+    },
     notification: {
       isOn: {
         type: Boolean,

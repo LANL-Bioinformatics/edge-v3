@@ -320,7 +320,10 @@ const oauthLogin = async (req, res) => {
     logger.debug(`/api/user/oauthLogin: ${JSON.stringify(data.email)}`)
     // Find user by email
     let user = await User.findOneAndUpdate(
-      { email: { $eq: data.email } },
+      {
+        email: { $eq: data.email },
+        oauth: { $eq: data.oauth },
+      },
       { $set: { lastLogin: new Date() } },
       { new: true },
     )
@@ -343,12 +346,15 @@ const oauthLogin = async (req, res) => {
       const hashedPassword = await encodePassword(
         data.password ? data.password : randomize('Aa0!', 12),
       )
+      // hash the oauthSecret for security
+      const hashedOauthSecret = await encodePassword(data.oauthSecret)
       const code = randomize('0', 6)
       const newUser = new User({
         firstName: data.firstName,
         lastName: data.lastName,
         email: data.email,
         oauth: data.oauth,
+        oauthSecret: hashedOauthSecret,
         password: hashedPassword,
         code,
         active: true,
@@ -357,8 +363,29 @@ const oauthLogin = async (req, res) => {
       await newUser.save()
     }
 
-    // requery user in case it got updated
-    user = await User.findOne({ email: { $eq: data.email } })
+    // query the user again to get the updated user with lastLogin
+    user = await User.findOne({
+      email: { $eq: data.email },
+      oauth: { $eq: data.oauth },
+    })
+
+    // validate oauthSecret for existing user
+    const isMatch = await bcrypt.compare(data.oauthSecret, user.oauthSecret)
+    if (!isMatch) {
+      // If the oauthSecret does not match, return an error
+      logger.error(
+        `oauthLogin: Account ${data.email} authenticated by ${data.oauth} failed due to invalid oauthSecret.`,
+      )
+      return res.status(400).json({
+        error: {
+          oauthLogin:
+            'Your account authentication failed due to invalid oauthSecret.',
+        },
+        message: 'Action failed',
+        success: false,
+      })
+    }
+
     // Create JWT Payload
     const payload = {
       id: user.id,
