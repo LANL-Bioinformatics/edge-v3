@@ -84,8 +84,9 @@ const updateOne = async (req, res) => {
     if (req.body.active) {
       user.active = req.body.active
     }
+    // disable role change for now, only admin can change role
     if (req.body.role) {
-      user.role = req.body.role
+      // user.role = req.body.role
     }
     if (req.body.notificationEmail) {
       user.notification.email = req.body.notificationEmail

@@ -80,6 +80,8 @@ const register = async (req, res) => {
     // encode password and add new user to DB
     const hashedPassword = await encodePassword(data.password)
     const code = randomize('0', 6)
+    // set default role to user
+    data.role = 'user'
     const newUser = new User({
       ...data,
       password: hashedPassword,
