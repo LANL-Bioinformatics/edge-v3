@@ -218,18 +218,18 @@ const SraDataTable = (props) => {
     [getCommonEditTextFieldProps],
   )
 
-  const reloadProjects = () => {
+  const reloadProjects = async () => {
     setSelectedData([])
     getProjects()
   }
 
-  const getProjects = () => {
+  const getProjects = async () => {
     let url = apis.userProjects
     if (props.tableType === 'admin') {
       url = apis.adminProjects
     }
     url += '/type/sra2fastq'
-    console.log(url)
+    //console.log(url)
     setLoading(true)
     getData(url)
       .then((data) => {

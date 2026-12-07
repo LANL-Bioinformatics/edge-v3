@@ -221,7 +221,7 @@ const UploadTable = (props) => {
     getUploads()
   }
 
-  const getUploads = () => {
+  const getUploads = async () => {
     let url = apis.userUploads
     if (props.tableType === 'admin') {
       url = apis.adminUploads

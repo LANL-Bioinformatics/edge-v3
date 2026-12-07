@@ -81,21 +81,8 @@ const updateOne = async (req, res) => {
     user.lastName = req.body.lastName
     user.notification.isOn = req.body.notification
 
-    if (req.body.active) {
-      user.active = req.body.active
-    }
-    // disable role change for now, only admin can change role
-    if (req.body.role) {
-      // user.role = req.body.role
-    }
     if (req.body.notificationEmail) {
       user.notification.email = req.body.notificationEmail
-    }
-    if (req.body.jobLimit) {
-      user.job.limit = req.body.jobLimit
-    }
-    if (req.body.jobPriority) {
-      user.job.priority = req.body.jobPriority
     }
     if (hashedPassword) {
       user.password = hashedPassword

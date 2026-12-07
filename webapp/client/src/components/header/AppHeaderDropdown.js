@@ -1,3 +1,4 @@
+import { NavLink } from 'react-router-dom'
 import {
   CDropdown,
   CDropdownHeader,
@@ -41,22 +42,22 @@ const AppHeaderDropdown = (props) => {
       </CDropdownToggle>
       <CDropdownMenu className="pt-0" placement="bottom-end">
         <CDropdownHeader className="bg-body-secondary fw-semibold mb-2">Projects</CDropdownHeader>
-        <CDropdownItem href="/user/projects">
+        <CDropdownItem to="/user/projects" as={NavLink}>
           <CIcon icon={cilGrid} className="me-2" />
           My Projects
         </CDropdownItem>
-        <CDropdownItem href="/user/allprojects">
+        <CDropdownItem to="/user/allprojects" as={NavLink}>
           <CIcon icon={cilGrid} className="me-2" />
           All Projects Available to Me
         </CDropdownItem>
-        <CDropdownItem href="/user/jobqueue">
+        <CDropdownItem to="/user/jobqueue" as={NavLink}>
           <CIcon icon={cilListNumbered} className="me-2" />
           Job Queue
         </CDropdownItem>
         {config.APP.UPLOAD_IS_ENABLED && (
           <>
             <CDropdownHeader className="bg-body-secondary fw-semibold mb-2">Files</CDropdownHeader>
-            <CDropdownItem href="/user/uploads">
+            <CDropdownItem to="/user/uploads" as={NavLink}>
               <CIcon icon={cilCloudUpload} className="me-2" />
               My Uploads
             </CDropdownItem>
@@ -67,30 +68,30 @@ const AppHeaderDropdown = (props) => {
             <CDropdownHeader className="bg-body-secondary fw-semibold mb-2">
               Admin Tools
             </CDropdownHeader>
-            <CDropdownItem href="/admin/projects">
+            <CDropdownItem to="/admin/projects" as={NavLink}>
               <CIcon icon={cilList} className="me-2" />
               Manage Projects
             </CDropdownItem>
             {config.APP.BULK_SUBMISSIONS_IS_ENABLED && (
-              <CDropdownItem href="/admin/bulkSubmissions">
+              <CDropdownItem to="/admin/bulkSubmissions" as={NavLink}>
                 <CIcon icon={cilFile} className="me-2" />
                 Manage Bulk Submissions
               </CDropdownItem>
             )}
             {config.APP.UPLOAD_IS_ENABLED && (
-              <CDropdownItem href="/admin/uploads">
+              <CDropdownItem to="/admin/uploads" as={NavLink}>
                 <CIcon icon={cilFile} className="me-2" />
                 Manage Uploads
               </CDropdownItem>
             )}
-            <CDropdownItem href="/admin/users">
+            <CDropdownItem to="/admin/users" as={NavLink}>
               <CIcon icon={cilPeople} className="me-2" />
               Manage Users
             </CDropdownItem>
           </>
         )}
         <CDropdownHeader className="bg-body-secondary fw-semibold mb-2">Account</CDropdownHeader>
-        <CDropdownItem href="/user/profile">
+        <CDropdownItem to="/user/profile" as={NavLink}>
           <CIcon icon={cilSettings} className="me-2" />
           Profile
         </CDropdownItem>
